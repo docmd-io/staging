@@ -24,19 +24,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout docmd monorepo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: docmd-io/docmd
           ref: ${{ inputs.ref || 'main' }}
           path: docmd
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
         with:
           version: 10
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "pnpm"
@@ -47,7 +47,7 @@ jobs:
         working-directory: docmd
 
       - name: Build monorepo packages
-        run: pnpm -r --filter '!@docmd/engine-rust-binaries' run build
+        run: pnpm --filter './packages/**' --filter '!@docmd/engine-rust-binaries' run build
         working-directory: docmd
 
       - name: Configure GitHub Pages base URL for _playground
@@ -71,7 +71,7 @@ jobs:
           NODE_OPTIONS: "--max-old-space-size=4096"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docmd/_playground/site
           include-hidden-files: true
@@ -85,4 +85,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

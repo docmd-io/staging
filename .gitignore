@@ -1,7 +1,0 @@
-node_modules/
-site/
-package-lock.json
-_docmd-search/
-.docmd/
-.DS_Store
-output-artifact/
